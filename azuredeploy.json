@@ -6,19 +6,6 @@
   "variables": {},
   "resources": [
     {
-<<<<<<< Updated upstream
-        "type": "Microsoft.Storage/storageAccounts",
-        "apiVersion": "2025-01-01",
-        "name": "twaranlatestorage123",
-        "tags": { 
-            "displayName": "twaranlatestorage123" 
-        },
-        "location": "[resourceGroup().location]",
-        "kind": "StorageV2",
-        "sku": { 
-            "name": "Standard_LRS" 
-        }
-=======
       "type": "Microsoft.Storage/storageAccounts",
       "apiVersion": "2025-01-01",
       "name": "twaranfixstoragearm",
@@ -30,7 +17,6 @@
       "sku": { 
         "name": "Standard_LRS" 
       }
->>>>>>> Stashed changes
     }
   ],
   "outputs": {}
