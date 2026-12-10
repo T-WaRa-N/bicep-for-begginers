@@ -1,0 +1,45 @@
+Using the ARM Template Test Tool Kit Module
+
+This is a powershell module
+
+Running the test is Test-AzTemplate -TemplatePath path/to/template     
+
+The parameter still expects azuredeploy.json or maintemplate.json to exist at the specified location.
+Download the test toolkit
+git clone https://github.com/Azure/arm-ttk.git
+
+Inspect the test toolkit
+-| arm-ttk\
+-| unit-tests\
+-| CODE_OF_CONDUCT.md
+-| LICENCE.md
+-| README.md
+-| SECURITY.md
+
+Import-Module path\to\arm-ttk\arm-ttk.psd1    remember you have save your arm-ttk in downloads
+
+the tool is complaining about that location can not be hard coded after
+
+Test-AzTemplate -TemplatePath .
+
+truncated output
+
+  [+] DeploymentTemplate Schema Is Correct (20 ms)                                                                                                                                              
+  Dynamic Variable References Should Not Use Concat                                                                                                                                               
+    [+] Dynamic Variable References Should Not Use Concat (20 ms)                                                                                                                                 
+  IDs Should Be Derived From ResourceIDs                                                                                                                                                          
+    [+] IDs Should Be Derived From ResourceIDs (28 ms)                                                                                                                                            
+  Location Should Not Be Hardcoded                                                                                                                                                                
+    [-] Location Should Not Be Hardcoded (86 ms)                                                                                                                                                  
+        azuredeploy.json must use the location parameter, not resourceGroup().location or deployment().location (except when used as a default value in the main template)                        
+                                                                                                                                                                                                  
+  ManagedIdentityExtension must not be used                                                                                                                                                       
+    [+] ManagedIdentityExtension must not be used (27 ms)                                                                                                                                         
+  Min And Max Value Are Numbers                                                                                                                                                                   
+    [+] Min And Max Value Are Numbers (28 ms)                                                                                                                                                     
+  Outputs Must Not Contain Secrets                                                                                                                                                                
+    [+] Outputs Must Not Contain Secrets (49 ms) 
+
+    Apply a fix to the template
+
+    
